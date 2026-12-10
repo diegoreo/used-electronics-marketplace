@@ -1,6 +1,21 @@
-<h1> <%= t(".title") %> </h1>
+<div class="max-w-3xl mx-auto px-4 py-6">
+  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+    <h1 class="font-display text-xl font-bold text-brand-text"><%= t(".title") %></h1>
 
-<%= render partial: "category", collection: @categories %>
+    <%= link_to new_category_path,
+        class: "inline-flex items-center gap-1.5 rounded-full bg-brand-gold px-4 py-2 text-sm font-semibold text-white hover:bg-brand-gold-hover transition-colors" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+      <%= t(".new") %>
+    <% end %>
+  </div>
 
-<%= link_to t(".new"), new_category_path %>
-
+  <div class="flex flex-col gap-3">
+    <% if @categories.any? %>
+      <%= render partial: "category", collection: @categories %>
+    <% else %>
+      <p class="text-center text-brand-text-secondary py-12"><%= t(".empty") %></p>
+    <% end %>
+  </div>
+</div>

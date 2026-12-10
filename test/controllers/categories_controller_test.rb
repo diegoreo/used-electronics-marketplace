@@ -83,4 +83,44 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to products_path
   end
+
+  test "does not allow deleting a category that has products, and shows a friendly alert" do
+    category = categories(:videogames)
+    assert_no_difference("Category.count") do
+      delete category_url(category)
+    end
+    assert_redirected_to categories_path
+    assert_equal I18n.t("categories.destroy.has_products"), flash[:alert]
+  end
+
+  test "the index shows the exact product count for a category with many products" do
+    videogames = categories(:videogames)
+    get categories_url
+    assert_select "#category_#{videogames.id} p.text-xs", text: "#{videogames.products.count} productos", count: 1
+  end
+
+  test "the index shows 0 productos for a category with no products" do
+    clothes = categories(:clothes)
+    get categories_url
+    assert_select "#category_#{clothes.id} p.text-xs", text: "0 productos", count: 1
+  end
+
+  test "the index uses the singular form when a category has exactly one product" do
+    category = Category.create!(name: "ZZ Unitaria")
+    Product.create!(title: "Camiseta", description: "desc", price: 10, category: category, user: users(:paco))
+    get categories_url
+    assert_select "#category_#{category.id} p.text-xs", text: "1 producto", count: 1
+  end
+
+  test "shows an empty state message when there are no categories" do
+    Message.delete_all
+    Conversation.delete_all
+    Favorite.delete_all
+    ProductRequest.delete_all
+    Product.delete_all
+    Category.delete_all
+
+    get categories_url
+    assert_includes response.body, I18n.t("categories.index.empty")
+  end
 end

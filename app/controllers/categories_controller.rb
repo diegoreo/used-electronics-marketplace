@@ -1,7 +1,9 @@
 class CategoriesController < ApplicationController
   before_action :authorize!
+  rescue_from ActiveRecord::DeleteRestrictionError, with: :reject_delete_with_products
+
   def index
-    @categories = Category.all.order(name: :asc)
+    @categories = Category.left_joins(:products).select("categories.*, COUNT(products.id) AS products_count").group("categories.id").order(name: :asc)
   end
 
 
@@ -38,6 +40,10 @@ class CategoriesController < ApplicationController
   end
 
   private
+    def reject_delete_with_products
+      redirect_to categories_path, alert: t("categories.destroy.has_products")
+    end
+
     def category
       @category = Category.find(params[:id])
     end

@@ -107,9 +107,15 @@ es:
     category:
       edit: "Editar"
       delete: "Borrar"
+      products_count:
+        one: "1 producto"
+        other: "%{count} productos"
+    form:
+      submit: "Guardar categoria"
     index:
       title: "Categorias"
       new: "Añadir categoria"
+      empty: "Todavia no hay categorias"
     edit:
       title: "Editar categoria"
     create:
@@ -118,6 +124,7 @@ es:
       updated: "Tu categoria se ha actualizado correctamente"
     destroy:
       destroyed: "Tu categoria se ha eliminado correctamente"
+      has_products: "No se puede borrar: la categoria tiene productos asociados"
     new:
       title: "Añadir categoria"
   product_requests:
